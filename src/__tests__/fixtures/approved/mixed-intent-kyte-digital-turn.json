@@ -1,0 +1,183 @@
+{
+  "requestId": "acceptance-mixed-intent-kyte-digital",
+  "locale": "pt-BR",
+  "latestUserMessage": "quero ativar pagamento online e vender pelo whatsapp",
+  "deterministicRenderer": "none",
+  "activeBundles": [
+    "core"
+  ],
+  "exposedToolNames": [
+    "connect_kyte_account",
+    "get_user_profile",
+    "ingest_user_file",
+    "suggest_kyte",
+    "update_user_profile"
+  ],
+  "resolvedSkillIds": [
+    "expertise_digital_advisor"
+  ],
+  "promptSource": "local_shell",
+  "rawInputTurns": [],
+  "toolCalls": [],
+  "toolResults": [],
+  "finalOutput": "Posso te ajudar por dois caminhos: com a ferramenta para catálogo no Kyte ou com dicas práticas para vender melhor no WhatsApp. Qual você quer seguir primeiro?",
+  "turnAnalysis": {
+    "locale": "pt-BR",
+    "latestUserMessage": "quero ativar pagamento online e vender pelo whatsapp",
+    "normalizedMessage": "quero ativar pagamento online e vender pelo whatsapp",
+    "primaryIntent": "kyte",
+    "capabilityListRequest": false,
+    "operatorSkillManagementRequest": false,
+    "researchRequest": false,
+    "heartbeatInvocation": false,
+    "heartbeatReminderRequest": false,
+    "heartbeatContext": null,
+    "kyteFeatureGate": {
+      "featureKey": "online_payment",
+      "confidence": 4,
+      "matchedTerms": [
+        "pagamento online",
+        "pagamento"
+      ],
+      "intentMode": "action",
+      "capability": {
+        "allowed": false,
+        "reason": "no_account"
+      },
+      "requiredPlan": "pro",
+      "offeredPlan": "grow",
+      "recurrence": "monthly",
+      "pendingUserIntent": "quero ativar pagamento online e vender pelo whatsapp"
+    },
+    "hasPendingKyteFlow": false,
+    "kyteFlowContinuation": false,
+    "kyteAuthContinuation": false,
+    "builtinTextCandidateIds": [
+      "expertise_digital_advisor"
+    ],
+    "specialistSkillCandidateIds": [
+      "expertise_digital_advisor"
+    ],
+    "userSkillCandidateIds": [],
+    "mixedIntent": {
+      "specialistPlusKyte": true,
+      "crossDomainSpecialist": true
+    },
+    "semanticArbitration": {
+      "relationship": "mixed_goal",
+      "specialistSkillId": "expertise_digital_advisor"
+    }
+  },
+  "runtimeSelection": {
+    "analysis": {
+      "locale": "pt-BR",
+      "latestUserMessage": "quero ativar pagamento online e vender pelo whatsapp",
+      "normalizedMessage": "quero ativar pagamento online e vender pelo whatsapp",
+      "primaryIntent": "kyte",
+      "capabilityListRequest": false,
+      "operatorSkillManagementRequest": false,
+      "researchRequest": false,
+      "heartbeatInvocation": false,
+      "heartbeatReminderRequest": false,
+      "heartbeatContext": null,
+      "kyteFeatureGate": {
+        "featureKey": "online_payment",
+        "confidence": 4,
+        "matchedTerms": [
+          "pagamento online",
+          "pagamento"
+        ],
+        "intentMode": "action",
+        "capability": {
+          "allowed": false,
+          "reason": "no_account"
+        },
+        "requiredPlan": "pro",
+        "offeredPlan": "grow",
+        "recurrence": "monthly",
+        "pendingUserIntent": "quero ativar pagamento online e vender pelo whatsapp"
+      },
+      "hasPendingKyteFlow": false,
+      "kyteFlowContinuation": false,
+      "kyteAuthContinuation": false,
+      "builtinTextCandidateIds": [
+        "expertise_digital_advisor"
+      ],
+      "specialistSkillCandidateIds": [
+        "expertise_digital_advisor"
+      ],
+      "userSkillCandidateIds": [],
+      "mixedIntent": {
+        "specialistPlusKyte": true,
+        "crossDomainSpecialist": true
+      },
+      "semanticArbitration": {
+        "relationship": "mixed_goal",
+        "specialistSkillId": "expertise_digital_advisor"
+      }
+    },
+    "activeBundles": [
+      "core"
+    ],
+    "exposedToolNames": [
+      "connect_kyte_account",
+      "get_user_profile",
+      "ingest_user_file",
+      "suggest_kyte",
+      "update_user_profile"
+    ],
+    "resolvedSkills": [
+      {
+        "id": "expertise_digital_advisor",
+        "source": "builtin",
+        "priority": 165,
+        "allowedTools": [
+          "get_user_profile",
+          "update_user_profile",
+          "suggest_kyte"
+        ],
+        "matchSources": [
+          "text"
+        ],
+        "rules": [
+          "focus on low-cost content and conversational selling tactics for small businesses",
+          "prefer smartphone-first actions the user can execute this week",
+          "when convenient, end with one quick digital win"
+        ],
+        "name": "Digital advisor",
+        "mandateFile": "src/agents/skills/builtin/specialists/digital/mandate.md",
+        "textTriggers": [
+          "marketing digital",
+          "vender pelo whatsapp",
+          "whatsapp business",
+          "conteudo para instagram",
+          "conteúdo para instagram",
+          "postar no instagram",
+          "stories",
+          "catalogo online",
+          "catálogo online",
+          "digital marketing",
+          "sell on whatsapp",
+          "instagram content",
+          "post on instagram",
+          "online catalog"
+        ],
+        "behavior": {
+          "goal": "grow visibility and sales with simple digital routines",
+          "responseStyle": "short_practical",
+          "questionPolicy": "ask_at_most_one_missing_detail",
+          "toolPolicy": "prefer_existing_context"
+        },
+        "triggerSemantics": "marketing digital | vender pelo whatsapp | whatsapp business | conteudo para instagram | conteúdo para instagram | postar no instagram | stories | catalogo online | catálogo online | digital marketing | sell on whatsapp | instagram content | post on instagram | online catalog"
+      }
+    ],
+    "deterministicRenderer": "none",
+    "promptSource": "local_shell",
+    "policyFlags": {
+      "requiresToolProof": true,
+      "requiresCapabilityEvidence": false,
+      "requiresMixedIntentClarification": true,
+      "requiresAuthContinuation": false
+    }
+  }
+}

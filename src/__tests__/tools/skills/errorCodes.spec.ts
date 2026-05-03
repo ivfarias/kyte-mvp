@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  DELETE_SKILL_FAILED,
+  INVALID_SKILL_DRAFT,
+  LIST_SKILLS_FAILED,
+  PUBLISH_SKILL_FAILED,
+  SAVE_SKILL_DRAFT_FAILED,
+  SERVICE_UNAVAILABLE,
+  SKILL_MANAGEMENT_FORBIDDEN,
+  SKILL_NOT_FOUND,
+  TEST_SKILL_DRAFT_FAILED,
+} from '../../../tools/skills/errorCodes.js';
+
+describe('errorCodes', () => {
+  it('exports all skill tool error codes', () => {
+    expect(SKILL_NOT_FOUND).toBe('SKILL_NOT_FOUND');
+    expect(INVALID_SKILL_DRAFT).toBe('INVALID_SKILL_DRAFT');
+    expect(SKILL_MANAGEMENT_FORBIDDEN).toBe('SKILL_MANAGEMENT_FORBIDDEN');
+    expect(SERVICE_UNAVAILABLE).toBe('SERVICE_UNAVAILABLE');
+    expect(PUBLISH_SKILL_FAILED).toBe('PUBLISH_SKILL_FAILED');
+    expect(DELETE_SKILL_FAILED).toBe('DELETE_SKILL_FAILED');
+    expect(LIST_SKILLS_FAILED).toBe('LIST_SKILLS_FAILED');
+    expect(SAVE_SKILL_DRAFT_FAILED).toBe('SAVE_SKILL_DRAFT_FAILED');
+    expect(TEST_SKILL_DRAFT_FAILED).toBe('TEST_SKILL_DRAFT_FAILED');
+  });
+});

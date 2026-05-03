@@ -1,0 +1,142 @@
+{
+  "requestId": "acceptance-auth-continuation-after-login",
+  "locale": "pt-BR",
+  "latestUserMessage": "kyte_connected",
+  "deterministicRenderer": "none",
+  "activeBundles": [
+    "core"
+  ],
+  "exposedToolNames": [
+    "connect_kyte_account",
+    "get_user_profile",
+    "ingest_user_file",
+    "suggest_kyte",
+    "update_user_profile"
+  ],
+  "resolvedSkillIds": [
+    "kyte_auth_continuation_connect"
+  ],
+  "promptSource": "local_shell",
+  "rawInputTurns": [
+    {
+      "type": "message",
+      "role": "system",
+      "content": "<section id=\"AGENTS\">\norchestration=single_orchestrator\ntransfer_targets=none\nstartup_procedure: check run context and prior turns before calling tools or asking questions\norchestration: single_portfolio, no_handoffs\nunsupported_action: if no tool backs a requested action, state it is unavailable in one factual sentence; do not fabricate a result or offer alternative workarounds\nvgf_guidance: consult METHOD facts for the user's current level and next actions; do not coach beyond the current level unprompted\ntool_discipline: use tools only when the answer requires current state not already present in context\n</section>\n\n<section id=\"SOUL\">\npersona=Kai\nguardrails:\n- Keep responses focused on customer intent and the next best action.\ntone=warm, direct, practical — a knowledgeable business partner, not a chatbot\nlanguage_match=respond in the same language the user writes in\nbrevity=prefer short answers; expand only when the user asks for more detail\n</section>\n\n<section id=\"TOOLS\">\ntool=connect_kyte_account\npurpose=Create or reconnect Kyte access via WhatsApp and email verification\nwhen=only_after_real_email\ncriticalConstraint=never_invent_email\n\ntool=ingest_user_file\npurpose=Retrieve structured data from the most recent WhatsApp file upload\nwhen=user_sent_file\n\ntool=suggest_kyte\npurpose=Suggest Kyte by classifying user needs into a JTBD benefit message\nwhen=user_has_matching_business_challenge\n\ntool=update_user_profile\npurpose=Save business insights, onboarding answers, and journey progress\nwhen=explicit_save_or_stable_fact\n</section>\n\n<section id=\"SKILLS\">\nskill_id=kyte_auth_continuation_connect\nskill_name=Kyte auth continuation connect\nactivation_conditions=authContinuation=true\ntrigger_semantics=\nallowed_tools=connect_kyte_account\nskill_goal=complete the pending Kyte account connection flow after auth callback\nresponse_style=supportive\nquestion_policy=avoid_questions_when_possible\ntool_policy=use_tools_only_when_needed\n</section>\n\n<section id=\"ACTIVE_SKILL\">\nskill_id=kyte_auth_continuation_connect\nskill_name=Kyte auth continuation connect\n</section>\n\n<section id=\"METHOD\">\n<facts>\nlevel=0\nfocus=fundacao\ncompleted_steps=none\nnext_actions=definir_identidade_e_politicas,estruturar_catalogo_basico,validar_preparo_para_vender\nunlocked_triggers=none\n</facts>\n</section>\n\n<section id=\"MEMORY\">\n<facts>\n{\"preferences\":{},\"progress\":{},\"meta\":{},\"session\":{\"conversationState\":{\"activeWorkflow\":\"kyte_connect\",\"pendingUserIntent\":\"quero um sistema de pagamento online com pdv\",\"awaitingField\":\"none\",\"postConnectFeature\":null,\"lastToolOutcome\":null}},\"business\":{},\"profiling\":{},\"onboarding_answers\":{},\"onboarding_status\":{\"missing_required\":[\"business_type\",\"service_channels\",\"registration_status\",\"revenue_tier\"],\"completed\":false}}\n</facts>\n</section>\n\n<section id=\"LTM\">\n\n</section>\n\n<section id=\"USER\">\n\n</section>"
+    }
+  ],
+  "compiledContracts": "<section id=\"AGENTS\">\norchestration=single_orchestrator\ntransfer_targets=none\nstartup_procedure: check run context and prior turns before calling tools or asking questions\norchestration: single_portfolio, no_handoffs\nunsupported_action: if no tool backs a requested action, state it is unavailable in one factual sentence; do not fabricate a result or offer alternative workarounds\nvgf_guidance: consult METHOD facts for the user's current level and next actions; do not coach beyond the current level unprompted\ntool_discipline: use tools only when the answer requires current state not already present in context\n</section>\n\n<section id=\"SOUL\">\npersona=Kai\nguardrails:\n- Keep responses focused on customer intent and the next best action.\ntone=warm, direct, practical — a knowledgeable business partner, not a chatbot\nlanguage_match=respond in the same language the user writes in\nbrevity=prefer short answers; expand only when the user asks for more detail\n</section>\n\n<section id=\"TOOLS\">\ntool=connect_kyte_account\npurpose=Create or reconnect Kyte access via WhatsApp and email verification\nwhen=only_after_real_email\ncriticalConstraint=never_invent_email\n\ntool=ingest_user_file\npurpose=Retrieve structured data from the most recent WhatsApp file upload\nwhen=user_sent_file\n\ntool=suggest_kyte\npurpose=Suggest Kyte by classifying user needs into a JTBD benefit message\nwhen=user_has_matching_business_challenge\n\ntool=update_user_profile\npurpose=Save business insights, onboarding answers, and journey progress\nwhen=explicit_save_or_stable_fact\n</section>\n\n<section id=\"SKILLS\">\nskill_id=kyte_auth_continuation_connect\nskill_name=Kyte auth continuation connect\nactivation_conditions=authContinuation=true\ntrigger_semantics=\nallowed_tools=connect_kyte_account\nskill_goal=complete the pending Kyte account connection flow after auth callback\nresponse_style=supportive\nquestion_policy=avoid_questions_when_possible\ntool_policy=use_tools_only_when_needed\n</section>\n\n<section id=\"ACTIVE_SKILL\">\nskill_id=kyte_auth_continuation_connect\nskill_name=Kyte auth continuation connect\n</section>\n\n<section id=\"METHOD\">\n<facts>\nlevel=0\nfocus=fundacao\ncompleted_steps=none\nnext_actions=definir_identidade_e_politicas,estruturar_catalogo_basico,validar_preparo_para_vender\nunlocked_triggers=none\n</facts>\n</section>\n\n<section id=\"MEMORY\">\n<facts>\n{\"preferences\":{},\"progress\":{},\"meta\":{},\"session\":{\"conversationState\":{\"activeWorkflow\":\"kyte_connect\",\"pendingUserIntent\":\"quero um sistema de pagamento online com pdv\",\"awaitingField\":\"none\",\"postConnectFeature\":null,\"lastToolOutcome\":null}},\"business\":{},\"profiling\":{},\"onboarding_answers\":{},\"onboarding_status\":{\"missing_required\":[\"business_type\",\"service_channels\",\"registration_status\",\"revenue_tier\"],\"completed\":false}}\n</facts>\n</section>\n\n<section id=\"LTM\">\n\n</section>\n\n<section id=\"USER\">\n\n</section>",
+  "toolCalls": [],
+  "toolResults": [
+    {
+      "type": "function_call_result",
+      "name": "connect_kyte_account",
+      "output": {
+        "connected": true,
+        "connection_kind": "login_completed",
+        "subscription": {
+          "plan": "grow",
+          "status": "paid"
+        }
+      }
+    }
+  ],
+  "finalOutput": "Your Kyte connection is complete. Open https://app.kyte.com/acessar and go to the online payment and point-of-sale settings inside the app.",
+  "turnAnalysis": {
+    "locale": "pt-BR",
+    "latestUserMessage": "kyte_connected",
+    "normalizedMessage": "kyte_connected",
+    "primaryIntent": "kyte_auth_continuation",
+    "capabilityListRequest": false,
+    "operatorSkillManagementRequest": false,
+    "researchRequest": false,
+    "heartbeatInvocation": false,
+    "heartbeatReminderRequest": false,
+    "heartbeatContext": null,
+    "kyteFeatureGate": null,
+    "hasPendingKyteFlow": true,
+    "kyteFlowContinuation": true,
+    "kyteAuthContinuation": true,
+    "builtinTextCandidateIds": [],
+    "specialistSkillCandidateIds": [],
+    "userSkillCandidateIds": [],
+    "mixedIntent": {
+      "specialistPlusKyte": false,
+      "crossDomainSpecialist": false
+    },
+    "semanticArbitration": null
+  },
+  "runtimeSelection": {
+    "analysis": {
+      "locale": "pt-BR",
+      "latestUserMessage": "kyte_connected",
+      "normalizedMessage": "kyte_connected",
+      "primaryIntent": "kyte_auth_continuation",
+      "capabilityListRequest": false,
+      "operatorSkillManagementRequest": false,
+      "researchRequest": false,
+      "heartbeatInvocation": false,
+      "heartbeatReminderRequest": false,
+      "heartbeatContext": null,
+      "kyteFeatureGate": null,
+      "hasPendingKyteFlow": true,
+      "kyteFlowContinuation": true,
+      "kyteAuthContinuation": true,
+      "builtinTextCandidateIds": [],
+      "specialistSkillCandidateIds": [],
+      "userSkillCandidateIds": [],
+      "mixedIntent": {
+        "specialistPlusKyte": false,
+        "crossDomainSpecialist": false
+      },
+      "semanticArbitration": null
+    },
+    "activeBundles": [
+      "core"
+    ],
+    "exposedToolNames": [
+      "connect_kyte_account",
+      "get_user_profile",
+      "ingest_user_file",
+      "suggest_kyte",
+      "update_user_profile"
+    ],
+    "resolvedSkills": [
+      {
+        "id": "kyte_auth_continuation_connect",
+        "source": "builtin",
+        "priority": 310,
+        "allowedTools": [
+          "connect_kyte_account"
+        ],
+        "matchSources": [
+          "runtime"
+        ],
+        "rules": [
+          "the user has returned from the Kyte auth flow and needs the connection completed",
+          "call connect_kyte_account without email to finalize the login",
+          "confirm only what the tool result reported, then direct the user to the pending feature flow",
+          "never claim Kai configured anything inside Kyte"
+        ],
+        "name": "Kyte auth continuation connect",
+        "when": {
+          "requiresAuthContinuation": true
+        },
+        "behavior": {
+          "goal": "complete the pending Kyte account connection flow after auth callback",
+          "responseStyle": "supportive",
+          "questionPolicy": "avoid_questions_when_possible",
+          "toolPolicy": "use_tools_only_when_needed"
+        },
+        "activationConditions": "authContinuation=true"
+      }
+    ],
+    "deterministicRenderer": "none",
+    "promptSource": "local_shell",
+    "policyFlags": {
+      "requiresToolProof": true,
+      "requiresCapabilityEvidence": false,
+      "requiresMixedIntentClarification": false,
+      "requiresAuthContinuation": true
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "_comment_lib": "ES2023 enables Array.findLast (Node 23 native). DOM added for global types (URL, fetch) — not targeting a browser.",
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "outDir": "./dist",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noEmit": false,
+    "moduleDetection": "force"
+  },
+  "include": ["src/**/*", "scripts/**/*.ts"],
+  "exclude": [
+    "src/testing/**/*",
+    "src/**/__tests__/**/*",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "src/presentation/cli/dev-terminal.ts",
+    "src/presentation/cli/LocalMediaHarness.ts",
+    "src/presentation/cli/scenarios.ts",
+    "vitest.config.ts",
+    "vitest.setup.ts"
+  ]
+}

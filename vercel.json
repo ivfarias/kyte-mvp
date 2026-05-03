@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "buildCommand": "pnpm run build",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/heartbeat/tick",
+      "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/v2/cron/post-inactivity-memory",
+      "schedule": "0 */2 * * *"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/v2/webhook",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.js"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "levels": {
+    "0": {
+      "focus": "fundacao",
+      "nextActions": [
+        "definir_identidade_e_politicas",
+        "estruturar_catalogo_basico",
+        "validar_preparo_para_vender"
+      ]
+    },
+    "1": {
+      "focus": "criar_habitos",
+      "nextActions": [
+        "registrar_vendas_diarias",
+        "manter_estoque_atualizado",
+        "registrar_clientes_e_historico",
+        "acompanhar_metricas_simples",
+        "organizar_catalogo_e_presenca",
+        "iniciar_fidelizacao_basica"
+      ]
+    },
+    "2": {
+      "focus": "criar_rotinas",
+      "nextActions": [
+        "executar_rotina_diaria",
+        "executar_rotina_semanal",
+        "executar_rotina_mensal"
+      ]
+    },
+    "3": {
+      "focus": "testar_gatilhos",
+      "nextActions": [
+        "aumento_ticket_medio",
+        "reativar_clientes_inativos",
+        "aumentar_frequencia_compra",
+        "expandir_alcance_canais",
+        "acelerar_recorrencia",
+        "otimizar_experiencia_compra"
+      ]
+    }
+  },
+  "triggerCategories": [
+    "aumento_ticket_medio",
+    "reativar_clientes_inativos",
+    "aumentar_frequencia_compra",
+    "expandir_alcance_canais",
+    "acelerar_recorrencia",
+    "otimizar_experiencia_compra"
+  ],
+  "maxNextActionsDisplayed": 3,
+  "maxTriggersDisplayed": 3,
+  "triggerUnlockLevel": 3,
+  "_comment_triggerCategories": "Intentionally duplicates level-3 nextActions. triggerCategories drives the unlocked_triggers fact; level-3 nextActions drives the next_actions fact on trigger-phase turns."
+}

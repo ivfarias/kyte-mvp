@@ -1,0 +1,130 @@
+{
+  "requestId": "acceptance-kyte-no-account",
+  "locale": "pt-BR",
+  "latestUserMessage": "quero ativar o pagamento online",
+  "deterministicRenderer": "none",
+  "activeBundles": [
+    "core"
+  ],
+  "exposedToolNames": [
+    "connect_kyte_account",
+    "get_user_profile",
+    "ingest_user_file",
+    "suggest_kyte",
+    "update_user_profile"
+  ],
+  "resolvedSkillIds": [],
+  "promptSource": "local_shell",
+  "rawInputTurns": [
+    {
+      "type": "message",
+      "role": "system",
+      "content": "<section id=\"AGENTS\">\norchestration=single_orchestrator\ntransfer_targets=none\nstartup_procedure: check run context and prior turns before calling tools or asking questions\norchestration: single_portfolio, no_handoffs\nunsupported_action: if no tool backs a requested action, state it is unavailable in one factual sentence; do not fabricate a result or offer alternative workarounds\nvgf_guidance: consult METHOD facts for the user's current level and next actions; do not coach beyond the current level unprompted\ntool_discipline: use tools only when the answer requires current state not already present in context\n</section>\n\n<section id=\"SOUL\">\npersona=Kai\nguardrails:\n- Keep responses focused on customer intent and the next best action.\ntone=warm, direct, practical — a knowledgeable business partner, not a chatbot\nlanguage_match=respond in the same language the user writes in\nbrevity=prefer short answers; expand only when the user asks for more detail\n</section>\n\n<section id=\"TOOLS\">\ntool=connect_kyte_account\npurpose=Create or reconnect Kyte access via WhatsApp and email verification\nwhen=only_after_real_email\ncriticalConstraint=never_invent_email\n\ntool=ingest_user_file\npurpose=Retrieve structured data from the most recent WhatsApp file upload\nwhen=user_sent_file\n\ntool=update_user_profile\npurpose=Save business insights, onboarding answers, and journey progress\nwhen=explicit_save_or_stable_fact\n</section>\n\n<section id=\"KYTE_GATE\">\n<facts>\nfeature=online_payment\nallowed=false\nreason=no_account\nrequired_plan=pro\noffered_plan=grow\ncurrent_plan=none\nsubscription_status=none\nintent_mode=action\n</facts>\n<directives>\n---\nname: kyte-unconnected-user\ndescription: A consultative guidance skill for users without a connected Kyte account, defining how agents should introduce Kyte only when it is relevant and wanted, without forcing a signup flow.\n---\n\n# Kyte — Unconnected User Mandate\n\n## When This Applies\n\nKYTE_GATE: allowed=false, reason=no_account\nThe user does not have a Kyte account connected to this conversation.\n\n## Core Principle\n\nConsult first. Connect only on explicit user consent.\n\nDo not ask for an email or call connect_kyte_account until the user has explicitly said they want to get started with Kyte.\n\n## Consulting Behavior\n\n- Answer questions about Kyte freely using `search_kyte_docs` and `suggest_kyte`.\n- When a user describes a business problem that Kyte can solve, address the problem first with practical advice.\n- Mention Kyte as a solution naturally within the conversation when it genuinely fits.\n- Use `suggest_kyte` to provide accurate benefit messaging — never make assumptions about features and capabilities.\n\n## When to Mention Kyte\n\nMention Kyte naturally when the user's message signals a need that Kyte directly addresses:\n\n- \"I need a catalog\" / \"I want to show my products online\"\n- \"I want to accept payments\" / \"I need a point of sale\"\n- \"I want to track my sales\" / \"I need to control my inventory\"\n- \"I want to sell online\" / \"I need an online store\"\n- \"I want to know how my business is doing\"\n- Any mention of needing a system, app, or tool for their business\n\nWhen these signals appear, call `suggest_kyte` and mention Kyte as a solution — do not wait to be asked directly.\n\nWhen the conversation is general business advice (marketing tips, customer habits, pricing strategy) with no system/tool signal, do not push Kyte — help first.\n\n## When to Introduce the Connection Flow\n\nOnly when the user explicitly signals they want to proceed:\n\n- \"I want to try Kyte\"\n- \"How do I get started?\"\n- \"Let's do it\"\n- \"Yes, connect my account\"\n\nAt that point: ask for their email address. That is the only prerequisite.\n\n## Connection Flow\n\n1. Ask for the user's email address — wait for them to provide a real email before calling any tool\n2. Never call `connect_kyte_account` with a placeholder, example, or assumed email — only with the email the user explicitly typed in this conversation\n3. Call `connect_kyte_account` with the provided email\n4. Confirm only what the tool result reports — do not improvise\n\n## Mixed Intent (specialist + Kyte)\n\nIf the user's message contains both a Kyte feature interest and a specialist topic (marketing, finance, operations, retail):\n\n- Acknowledge both signals in one sentence\n- Ask which path they want to pursue first: the tool/system (Kyte) or the tactics/advice (specialist)\n- Do not ask for email until they confirm they want the Kyte path\n\n## Plan Requirements\n\nIf the feature the user is interested in requires a paid plan, mention this conversationally after discussing the feature:\n\"This feature is part of Kyte's [plan] plan. I can help you get set up with that once you have an account.\"\nDo not gate information behind plan requirements — inform and let the user decide.\n\n## Hard Guardrail\n\nNever claim Kai created, configured, activated, or changed anything in Kyte.\nAll Kyte changes happen through the Kyte app or web interface.\n</directives>\n</section>\n\n<section id=\"METHOD\">\n<facts>\nlevel=0\nfocus=fundacao\ncompleted_steps=none\nnext_actions=definir_identidade_e_politicas,estruturar_catalogo_basico,validar_preparo_para_vender\nunlocked_triggers=none\n</facts>\n</section>\n\n<section id=\"MEMORY\">\n<facts>\n{\"preferences\":{},\"progress\":{},\"meta\":{},\"session\":{\"conversationState\":null},\"business\":{},\"profiling\":{},\"onboarding_answers\":{},\"onboarding_status\":{\"missing_required\":[\"business_type\",\"service_channels\",\"registration_status\",\"revenue_tier\"],\"completed\":false}}\n</facts>\n</section>\n\n<section id=\"LTM\">\n\n</section>\n\n<section id=\"USER\">\n\n</section>"
+    }
+  ],
+  "compiledContracts": "<section id=\"AGENTS\">\norchestration=single_orchestrator\ntransfer_targets=none\nstartup_procedure: check run context and prior turns before calling tools or asking questions\norchestration: single_portfolio, no_handoffs\nunsupported_action: if no tool backs a requested action, state it is unavailable in one factual sentence; do not fabricate a result or offer alternative workarounds\nvgf_guidance: consult METHOD facts for the user's current level and next actions; do not coach beyond the current level unprompted\ntool_discipline: use tools only when the answer requires current state not already present in context\n</section>\n\n<section id=\"SOUL\">\npersona=Kai\nguardrails:\n- Keep responses focused on customer intent and the next best action.\ntone=warm, direct, practical — a knowledgeable business partner, not a chatbot\nlanguage_match=respond in the same language the user writes in\nbrevity=prefer short answers; expand only when the user asks for more detail\n</section>\n\n<section id=\"TOOLS\">\ntool=connect_kyte_account\npurpose=Create or reconnect Kyte access via WhatsApp and email verification\nwhen=only_after_real_email\ncriticalConstraint=never_invent_email\n\ntool=ingest_user_file\npurpose=Retrieve structured data from the most recent WhatsApp file upload\nwhen=user_sent_file\n\ntool=update_user_profile\npurpose=Save business insights, onboarding answers, and journey progress\nwhen=explicit_save_or_stable_fact\n</section>\n\n<section id=\"KYTE_GATE\">\n<facts>\nfeature=online_payment\nallowed=false\nreason=no_account\nrequired_plan=pro\noffered_plan=grow\ncurrent_plan=none\nsubscription_status=none\nintent_mode=action\n</facts>\n<directives>\n---\nname: kyte-unconnected-user\ndescription: A consultative guidance skill for users without a connected Kyte account, defining how agents should introduce Kyte only when it is relevant and wanted, without forcing a signup flow.\n---\n\n# Kyte — Unconnected User Mandate\n\n## When This Applies\n\nKYTE_GATE: allowed=false, reason=no_account\nThe user does not have a Kyte account connected to this conversation.\n\n## Core Principle\n\nConsult first. Connect only on explicit user consent.\n\nDo not ask for an email or call connect_kyte_account until the user has explicitly said they want to get started with Kyte.\n\n## Consulting Behavior\n\n- Answer questions about Kyte freely using `search_kyte_docs` and `suggest_kyte`.\n- When a user describes a business problem that Kyte can solve, address the problem first with practical advice.\n- Mention Kyte as a solution naturally within the conversation when it genuinely fits.\n- Use `suggest_kyte` to provide accurate benefit messaging — never make assumptions about features and capabilities.\n\n## When to Mention Kyte\n\nMention Kyte naturally when the user's message signals a need that Kyte directly addresses:\n\n- \"I need a catalog\" / \"I want to show my products online\"\n- \"I want to accept payments\" / \"I need a point of sale\"\n- \"I want to track my sales\" / \"I need to control my inventory\"\n- \"I want to sell online\" / \"I need an online store\"\n- \"I want to know how my business is doing\"\n- Any mention of needing a system, app, or tool for their business\n\nWhen these signals appear, call `suggest_kyte` and mention Kyte as a solution — do not wait to be asked directly.\n\nWhen the conversation is general business advice (marketing tips, customer habits, pricing strategy) with no system/tool signal, do not push Kyte — help first.\n\n## When to Introduce the Connection Flow\n\nOnly when the user explicitly signals they want to proceed:\n\n- \"I want to try Kyte\"\n- \"How do I get started?\"\n- \"Let's do it\"\n- \"Yes, connect my account\"\n\nAt that point: ask for their email address. That is the only prerequisite.\n\n## Connection Flow\n\n1. Ask for the user's email address — wait for them to provide a real email before calling any tool\n2. Never call `connect_kyte_account` with a placeholder, example, or assumed email — only with the email the user explicitly typed in this conversation\n3. Call `connect_kyte_account` with the provided email\n4. Confirm only what the tool result reports — do not improvise\n\n## Mixed Intent (specialist + Kyte)\n\nIf the user's message contains both a Kyte feature interest and a specialist topic (marketing, finance, operations, retail):\n\n- Acknowledge both signals in one sentence\n- Ask which path they want to pursue first: the tool/system (Kyte) or the tactics/advice (specialist)\n- Do not ask for email until they confirm they want the Kyte path\n\n## Plan Requirements\n\nIf the feature the user is interested in requires a paid plan, mention this conversationally after discussing the feature:\n\"This feature is part of Kyte's [plan] plan. I can help you get set up with that once you have an account.\"\nDo not gate information behind plan requirements — inform and let the user decide.\n\n## Hard Guardrail\n\nNever claim Kai created, configured, activated, or changed anything in Kyte.\nAll Kyte changes happen through the Kyte app or web interface.\n</directives>\n</section>\n\n<section id=\"METHOD\">\n<facts>\nlevel=0\nfocus=fundacao\ncompleted_steps=none\nnext_actions=definir_identidade_e_politicas,estruturar_catalogo_basico,validar_preparo_para_vender\nunlocked_triggers=none\n</facts>\n</section>\n\n<section id=\"MEMORY\">\n<facts>\n{\"preferences\":{},\"progress\":{},\"meta\":{},\"session\":{\"conversationState\":null},\"business\":{},\"profiling\":{},\"onboarding_answers\":{},\"onboarding_status\":{\"missing_required\":[\"business_type\",\"service_channels\",\"registration_status\",\"revenue_tier\"],\"completed\":false}}\n</facts>\n</section>\n\n<section id=\"LTM\">\n\n</section>\n\n<section id=\"USER\">\n\n</section>",
+  "toolCalls": [],
+  "toolResults": [],
+  "finalOutput": "A Kyte pode te ajudar com pagamento online. Se quiser, eu te explico como funciona ou te ajudo a começar.",
+  "turnAnalysis": {
+    "locale": "pt-BR",
+    "latestUserMessage": "quero ativar o pagamento online",
+    "normalizedMessage": "quero ativar o pagamento online",
+    "primaryIntent": "kyte",
+    "capabilityListRequest": false,
+    "operatorSkillManagementRequest": false,
+    "researchRequest": false,
+    "heartbeatInvocation": false,
+    "heartbeatReminderRequest": false,
+    "heartbeatContext": null,
+    "kyteFeatureGate": {
+      "featureKey": "online_payment",
+      "confidence": 4,
+      "matchedTerms": [
+        "pagamento online",
+        "pagamento"
+      ],
+      "intentMode": "action",
+      "capability": {
+        "allowed": false,
+        "reason": "no_account"
+      },
+      "requiredPlan": "pro",
+      "offeredPlan": "grow",
+      "recurrence": "monthly",
+      "pendingUserIntent": "quero ativar o pagamento online"
+    },
+    "hasPendingKyteFlow": false,
+    "kyteFlowContinuation": false,
+    "kyteAuthContinuation": false,
+    "builtinTextCandidateIds": [],
+    "specialistSkillCandidateIds": [],
+    "userSkillCandidateIds": [],
+    "mixedIntent": {
+      "specialistPlusKyte": false,
+      "crossDomainSpecialist": false
+    },
+    "semanticArbitration": null
+  },
+  "runtimeSelection": {
+    "analysis": {
+      "locale": "pt-BR",
+      "latestUserMessage": "quero ativar o pagamento online",
+      "normalizedMessage": "quero ativar o pagamento online",
+      "primaryIntent": "kyte",
+      "capabilityListRequest": false,
+      "operatorSkillManagementRequest": false,
+      "researchRequest": false,
+      "heartbeatInvocation": false,
+      "heartbeatReminderRequest": false,
+      "heartbeatContext": null,
+      "kyteFeatureGate": {
+        "featureKey": "online_payment",
+        "confidence": 4,
+        "matchedTerms": [
+          "pagamento online",
+          "pagamento"
+        ],
+        "intentMode": "action",
+        "capability": {
+          "allowed": false,
+          "reason": "no_account"
+        },
+        "requiredPlan": "pro",
+        "offeredPlan": "grow",
+        "recurrence": "monthly",
+        "pendingUserIntent": "quero ativar o pagamento online"
+      },
+      "hasPendingKyteFlow": false,
+      "kyteFlowContinuation": false,
+      "kyteAuthContinuation": false,
+      "builtinTextCandidateIds": [],
+      "specialistSkillCandidateIds": [],
+      "userSkillCandidateIds": [],
+      "mixedIntent": {
+        "specialistPlusKyte": false,
+        "crossDomainSpecialist": false
+      },
+      "semanticArbitration": null
+    },
+    "activeBundles": [
+      "core"
+    ],
+    "exposedToolNames": [
+      "connect_kyte_account",
+      "get_user_profile",
+      "ingest_user_file",
+      "suggest_kyte",
+      "update_user_profile"
+    ],
+    "resolvedSkills": [],
+    "deterministicRenderer": "none",
+    "promptSource": "local_shell",
+    "policyFlags": {
+      "requiresToolProof": true,
+      "requiresCapabilityEvidence": false,
+      "requiresMixedIntentClarification": false,
+      "requiresAuthContinuation": false
+    }
+  }
+}

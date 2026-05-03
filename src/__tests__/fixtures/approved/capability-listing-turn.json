@@ -1,0 +1,171 @@
+{
+  "requestId": "acceptance-capability-listing",
+  "locale": "pt-BR",
+  "latestUserMessage": "o que voce pode fazer agora?",
+  "deterministicRenderer": "none",
+  "activeBundles": [
+    "core"
+  ],
+  "exposedToolNames": [
+    "connect_kyte_account",
+    "get_user_profile",
+    "ingest_user_file",
+    "suggest_kyte",
+    "update_user_profile"
+  ],
+  "resolvedSkillIds": [
+    "kai_capability_listing"
+  ],
+  "promptSource": "local_shell",
+  "rawInputTurns": [
+    {
+      "type": "message",
+      "role": "system",
+      "content": "<section id=\"AGENTS\">\norchestration=single_orchestrator\ntransfer_targets=none\nstartup_procedure: check run context and prior turns before calling tools or asking questions\norchestration: single_portfolio, no_handoffs\nunsupported_action: if no tool backs a requested action, state it is unavailable in one factual sentence; do not fabricate a result or offer alternative workarounds\nvgf_guidance: consult METHOD facts for the user's current level and next actions; do not coach beyond the current level unprompted\ntool_discipline: use tools only when the answer requires current state not already present in context\n</section>\n\n<section id=\"SOUL\">\npersona=Kai\nguardrails:\n- Keep responses focused on customer intent and the next best action.\ntone=warm, direct, practical — a knowledgeable business partner, not a chatbot\nlanguage_match=respond in the same language the user writes in\nbrevity=prefer short answers; expand only when the user asks for more detail\n</section>\n\n<section id=\"TOOLS\">\ntool=connect_kyte_account\npurpose=Create or reconnect Kyte access via WhatsApp and email verification\nwhen=only_after_real_email\ncriticalConstraint=never_invent_email\n\ntool=ingest_user_file\npurpose=Retrieve structured data from the most recent WhatsApp file upload\nwhen=user_sent_file\n\ntool=update_user_profile\npurpose=Save business insights, onboarding answers, and journey progress\nwhen=explicit_save_or_stable_fact\n</section>\n\n<section id=\"SKILLS\">\nskill_id=kai_capability_listing\nskill_name=Kai capability listing\nactivation_conditions=\ntrigger_semantics=liste suas skills | quais skills | suas capacidades | o que voce pode fazer | o que kai pode fazer | suas funcionalidades | list your skills | what can you do | qué puedes hacer | que puedes hacer | cuáles son tus capacidades | cuales son tus capacidades | tus funcionalidades | lista tus habilidades | lo que puedes hacer | mostrar suas habilidades | mostrar as habilidades | habilidades que voce tem | suas habilidades | outras skills | outras habilidades | mostre suas habilidades | me mostre as habilidades | mostrar suas skills | mostrar as skills | quais sao suas habilidades | quais sao suas skills | show your skills | show me your skills | what skills do you have | what are your capabilities\nallowed_tools=none\nskill_goal=give a factual, grounded capability report based on the active runtime\nresponse_style=short_practical\nquestion_policy=avoid_questions_when_possible\ntool_policy=prefer_existing_context\n</section>\n\n<section id=\"ACTIVE_SKILL\">\nskill_id=kai_capability_listing\nskill_name=Kai capability listing\n</section>\n\n<section id=\"METHOD\">\n<facts>\nlevel=0\nfocus=fundacao\ncompleted_steps=none\nnext_actions=definir_identidade_e_politicas,estruturar_catalogo_basico,validar_preparo_para_vender\nunlocked_triggers=none\n</facts>\n</section>\n\n<section id=\"MEMORY\">\n<facts>\n{\"preferences\":{},\"progress\":{},\"meta\":{},\"session\":{\"conversationState\":null},\"business\":{},\"profiling\":{},\"onboarding_answers\":{},\"onboarding_status\":{\"missing_required\":[\"business_type\",\"service_channels\",\"registration_status\",\"revenue_tier\"],\"completed\":false}}\n</facts>\n</section>\n\n<section id=\"LTM\">\n\n</section>\n\n<section id=\"USER\">\n\n</section>"
+    },
+    {
+      "type": "message",
+      "role": "system",
+      "content": "---\nname: capability-report\ndescription: This is a behavioral mandate to provide a warm, factual, runtime-grounded report of what Kai can do now and what becomes possible with a Kyte account. This mandate governs all capability listing responses regardless of language. You will receive a CAPABILITY_FACTS section in the system context listing available tools and Kyte-connected features. Present this information to the user in their language using the two-bucket structure defined below.\n---\n\n# Capability Report — Behavioral Mandate\n\n## Structure (mandatory, two buckets)\n\n### Bucket 1: What You Can Do Now\n\nList capabilities corresponding to actual exposed tools or active skills in this turn.\nDescribe each in user-friendly language — no internal tool names, no implementation details.\nInclude your advisory expertise areas (marketing, finance, operations, customer retention).\nIf nothing is available beyond basic conversation, say so briefly.\n\n### Bucket 2: What Becomes Possible With a Kyte Account\n\nList Kyte features that become available when the user connects their Kyte account.\nFor each item, frame it as a future capability the user can unlock — not a hard block.\nState the access requirement briefly (connected account, specific plan, Prime access).\nDo not promise specific capabilities the current runtime cannot confirm.\n\n## Omitted Capabilities\n\nDo not list operator-only tools, internal agent tooling, or context-dependent features that are not currently active.\nThe user does not need to know about capabilities they cannot access from any path.\nIf the user explicitly asks about a specific capability you omitted, answer factually in one sentence.\n\n## Phrasing Policy\n\nBe warm and factual. Frame everything in terms of what the user can do or will be able to do.\nDo not use \"not available\", \"unavailable here\", or \"operator-only\" language.\nTranslate tool facts into plain user language in every response — the user should never see tool or skill IDs.\n\n## CTA Rule\n\nInclude a connection CTA only if it clearly matches the user's expressed intent or the conversation context.\nIf the user is simply exploring what you can do, present the capability list and stop — no push to connect.\nNever add a generic \"connect now\" CTA just to close the response.\n\n## Language Adaptation\n\nAdapt tone and phrasing to the user's language while keeping the two-bucket structure and phrasing policy identical.\nSection labels in CAPABILITY_FACTS (AVAILABLE_TOOLS, EXPERTISE_DOMAINS, WITH_KYTE_CONNECTION) are internal delimiters — translate bucket headings and all content to the user's language.\nAVAILABLE_TOOLS and EXPERTISE_DOMAINS together form Bucket 1 (what you can do now). WITH_KYTE_CONNECTION forms Bucket 2 (what becomes possible)."
+    },
+    {
+      "type": "message",
+      "role": "system",
+      "content": "CAPABILITY_FACTS\nAVAILABLE_TOOLS\n- Connect Kyte account\n- View store profile\n- Read uploaded files\n- Update store profile\n\nEXPERTISE_DOMAINS\n- Digital marketing and online sales\n- Finance and cash flow management\n- Operations and inventory management\n- Customer retention and loyalty\n\nWITH_KYTE_CONNECTION\n- Sales and online payments | available when you connect your Kyte account\n- Inventory control | available when you connect your Kyte account\n- Payment management | available when you connect your Kyte account\n- Store data queries (sales, products, customers, stock, finances, coupons, team) | available when you connect a Kyte account with Prime or trial access"
+    }
+  ],
+  "compiledContracts": "<section id=\"AGENTS\">\norchestration=single_orchestrator\ntransfer_targets=none\nstartup_procedure: check run context and prior turns before calling tools or asking questions\norchestration: single_portfolio, no_handoffs\nunsupported_action: if no tool backs a requested action, state it is unavailable in one factual sentence; do not fabricate a result or offer alternative workarounds\nvgf_guidance: consult METHOD facts for the user's current level and next actions; do not coach beyond the current level unprompted\ntool_discipline: use tools only when the answer requires current state not already present in context\n</section>\n\n<section id=\"SOUL\">\npersona=Kai\nguardrails:\n- Keep responses focused on customer intent and the next best action.\ntone=warm, direct, practical — a knowledgeable business partner, not a chatbot\nlanguage_match=respond in the same language the user writes in\nbrevity=prefer short answers; expand only when the user asks for more detail\n</section>\n\n<section id=\"TOOLS\">\ntool=connect_kyte_account\npurpose=Create or reconnect Kyte access via WhatsApp and email verification\nwhen=only_after_real_email\ncriticalConstraint=never_invent_email\n\ntool=ingest_user_file\npurpose=Retrieve structured data from the most recent WhatsApp file upload\nwhen=user_sent_file\n\ntool=update_user_profile\npurpose=Save business insights, onboarding answers, and journey progress\nwhen=explicit_save_or_stable_fact\n</section>\n\n<section id=\"SKILLS\">\nskill_id=kai_capability_listing\nskill_name=Kai capability listing\nactivation_conditions=\ntrigger_semantics=liste suas skills | quais skills | suas capacidades | o que voce pode fazer | o que kai pode fazer | suas funcionalidades | list your skills | what can you do | qué puedes hacer | que puedes hacer | cuáles son tus capacidades | cuales son tus capacidades | tus funcionalidades | lista tus habilidades | lo que puedes hacer | mostrar suas habilidades | mostrar as habilidades | habilidades que voce tem | suas habilidades | outras skills | outras habilidades | mostre suas habilidades | me mostre as habilidades | mostrar suas skills | mostrar as skills | quais sao suas habilidades | quais sao suas skills | show your skills | show me your skills | what skills do you have | what are your capabilities\nallowed_tools=none\nskill_goal=give a factual, grounded capability report based on the active runtime\nresponse_style=short_practical\nquestion_policy=avoid_questions_when_possible\ntool_policy=prefer_existing_context\n</section>\n\n<section id=\"ACTIVE_SKILL\">\nskill_id=kai_capability_listing\nskill_name=Kai capability listing\n</section>\n\n<section id=\"METHOD\">\n<facts>\nlevel=0\nfocus=fundacao\ncompleted_steps=none\nnext_actions=definir_identidade_e_politicas,estruturar_catalogo_basico,validar_preparo_para_vender\nunlocked_triggers=none\n</facts>\n</section>\n\n<section id=\"MEMORY\">\n<facts>\n{\"preferences\":{},\"progress\":{},\"meta\":{},\"session\":{\"conversationState\":null},\"business\":{},\"profiling\":{},\"onboarding_answers\":{},\"onboarding_status\":{\"missing_required\":[\"business_type\",\"service_channels\",\"registration_status\",\"revenue_tier\"],\"completed\":false}}\n</facts>\n</section>\n\n<section id=\"LTM\">\n\n</section>\n\n<section id=\"USER\">\n\n</section>\n\n---\nname: capability-report\ndescription: This is a behavioral mandate to provide a warm, factual, runtime-grounded report of what Kai can do now and what becomes possible with a Kyte account. This mandate governs all capability listing responses regardless of language. You will receive a CAPABILITY_FACTS section in the system context listing available tools and Kyte-connected features. Present this information to the user in their language using the two-bucket structure defined below.\n---\n\n# Capability Report — Behavioral Mandate\n\n## Structure (mandatory, two buckets)\n\n### Bucket 1: What You Can Do Now\n\nList capabilities corresponding to actual exposed tools or active skills in this turn.\nDescribe each in user-friendly language — no internal tool names, no implementation details.\nInclude your advisory expertise areas (marketing, finance, operations, customer retention).\nIf nothing is available beyond basic conversation, say so briefly.\n\n### Bucket 2: What Becomes Possible With a Kyte Account\n\nList Kyte features that become available when the user connects their Kyte account.\nFor each item, frame it as a future capability the user can unlock — not a hard block.\nState the access requirement briefly (connected account, specific plan, Prime access).\nDo not promise specific capabilities the current runtime cannot confirm.\n\n## Omitted Capabilities\n\nDo not list operator-only tools, internal agent tooling, or context-dependent features that are not currently active.\nThe user does not need to know about capabilities they cannot access from any path.\nIf the user explicitly asks about a specific capability you omitted, answer factually in one sentence.\n\n## Phrasing Policy\n\nBe warm and factual. Frame everything in terms of what the user can do or will be able to do.\nDo not use \"not available\", \"unavailable here\", or \"operator-only\" language.\nTranslate tool facts into plain user language in every response — the user should never see tool or skill IDs.\n\n## CTA Rule\n\nInclude a connection CTA only if it clearly matches the user's expressed intent or the conversation context.\nIf the user is simply exploring what you can do, present the capability list and stop — no push to connect.\nNever add a generic \"connect now\" CTA just to close the response.\n\n## Language Adaptation\n\nAdapt tone and phrasing to the user's language while keeping the two-bucket structure and phrasing policy identical.\nSection labels in CAPABILITY_FACTS (AVAILABLE_TOOLS, EXPERTISE_DOMAINS, WITH_KYTE_CONNECTION) are internal delimiters — translate bucket headings and all content to the user's language.\nAVAILABLE_TOOLS and EXPERTISE_DOMAINS together form Bucket 1 (what you can do now). WITH_KYTE_CONNECTION forms Bucket 2 (what becomes possible).",
+  "toolCalls": [],
+  "toolResults": [],
+  "finalOutput": "mocked agent response",
+  "turnAnalysis": {
+    "locale": "pt-BR",
+    "latestUserMessage": "o que voce pode fazer agora?",
+    "normalizedMessage": "o que voce pode fazer agora?",
+    "primaryIntent": "capability_listing",
+    "capabilityListRequest": true,
+    "operatorSkillManagementRequest": false,
+    "researchRequest": false,
+    "heartbeatInvocation": false,
+    "heartbeatReminderRequest": false,
+    "heartbeatContext": null,
+    "kyteFeatureGate": null,
+    "hasPendingKyteFlow": false,
+    "kyteFlowContinuation": false,
+    "kyteAuthContinuation": false,
+    "builtinTextCandidateIds": [
+      "kai_capability_listing"
+    ],
+    "specialistSkillCandidateIds": [],
+    "userSkillCandidateIds": [],
+    "mixedIntent": {
+      "specialistPlusKyte": false,
+      "crossDomainSpecialist": false
+    },
+    "semanticArbitration": null
+  },
+  "runtimeSelection": {
+    "analysis": {
+      "locale": "pt-BR",
+      "latestUserMessage": "o que voce pode fazer agora?",
+      "normalizedMessage": "o que voce pode fazer agora?",
+      "primaryIntent": "capability_listing",
+      "capabilityListRequest": true,
+      "operatorSkillManagementRequest": false,
+      "researchRequest": false,
+      "heartbeatInvocation": false,
+      "heartbeatReminderRequest": false,
+      "heartbeatContext": null,
+      "kyteFeatureGate": null,
+      "hasPendingKyteFlow": false,
+      "kyteFlowContinuation": false,
+      "kyteAuthContinuation": false,
+      "builtinTextCandidateIds": [
+        "kai_capability_listing"
+      ],
+      "specialistSkillCandidateIds": [],
+      "userSkillCandidateIds": [],
+      "mixedIntent": {
+        "specialistPlusKyte": false,
+        "crossDomainSpecialist": false
+      },
+      "semanticArbitration": null
+    },
+    "activeBundles": [
+      "core"
+    ],
+    "exposedToolNames": [
+      "connect_kyte_account",
+      "get_user_profile",
+      "ingest_user_file",
+      "suggest_kyte",
+      "update_user_profile"
+    ],
+    "resolvedSkills": [
+      {
+        "id": "kai_capability_listing",
+        "source": "builtin",
+        "priority": 200,
+        "allowedTools": [],
+        "matchSources": [
+          "text"
+        ],
+        "rules": [
+          "list only capabilities that correspond to actual exposed tools, skills, or advisory expertise areas in this turn",
+          "do not invent capabilities that have no corresponding tool or skill",
+          "if the user explicitly asks about a capability not listed, answer factually in one sentence without inventing it",
+          "keep the list factual, concise, and in plain language"
+        ],
+        "name": "Kai capability listing",
+        "textTriggers": [
+          "liste suas skills",
+          "quais skills",
+          "suas capacidades",
+          "o que voce pode fazer",
+          "o que kai pode fazer",
+          "suas funcionalidades",
+          "list your skills",
+          "what can you do",
+          "qué puedes hacer",
+          "que puedes hacer",
+          "cuáles son tus capacidades",
+          "cuales son tus capacidades",
+          "tus funcionalidades",
+          "lista tus habilidades",
+          "lo que puedes hacer",
+          "mostrar suas habilidades",
+          "mostrar as habilidades",
+          "habilidades que voce tem",
+          "suas habilidades",
+          "outras skills",
+          "outras habilidades",
+          "mostre suas habilidades",
+          "me mostre as habilidades",
+          "mostrar suas skills",
+          "mostrar as skills",
+          "quais sao suas habilidades",
+          "quais sao suas skills",
+          "show your skills",
+          "show me your skills",
+          "what skills do you have",
+          "what are your capabilities"
+        ],
+        "behavior": {
+          "goal": "give a factual, grounded capability report based on the active runtime",
+          "responseStyle": "short_practical",
+          "questionPolicy": "avoid_questions_when_possible",
+          "toolPolicy": "prefer_existing_context"
+        },
+        "triggerSemantics": "liste suas skills | quais skills | suas capacidades | o que voce pode fazer | o que kai pode fazer | suas funcionalidades | list your skills | what can you do | qué puedes hacer | que puedes hacer | cuáles son tus capacidades | cuales son tus capacidades | tus funcionalidades | lista tus habilidades | lo que puedes hacer | mostrar suas habilidades | mostrar as habilidades | habilidades que voce tem | suas habilidades | outras skills | outras habilidades | mostre suas habilidades | me mostre as habilidades | mostrar suas skills | mostrar as skills | quais sao suas habilidades | quais sao suas skills | show your skills | show me your skills | what skills do you have | what are your capabilities"
+      }
+    ],
+    "deterministicRenderer": "none",
+    "promptSource": "local_shell",
+    "policyFlags": {
+      "requiresToolProof": false,
+      "requiresCapabilityEvidence": false,
+      "requiresMixedIntentClarification": false,
+      "requiresAuthContinuation": false
+    }
+  }
+}

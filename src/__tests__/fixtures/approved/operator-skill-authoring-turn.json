@@ -1,0 +1,171 @@
+{
+  "requestId": "acceptance-operator-skill-authoring",
+  "locale": "pt-BR",
+  "latestUserMessage": "crie uma skill para lembrar meus clientes",
+  "deterministicRenderer": "none",
+  "activeBundles": [
+    "core",
+    "operator_skill_management"
+  ],
+  "exposedToolNames": [
+    "connect_kyte_account",
+    "delete_skill",
+    "get_user_profile",
+    "ingest_user_file",
+    "list_skills",
+    "publish_skill",
+    "save_skill_draft",
+    "suggest_kyte",
+    "test_skill_draft",
+    "update_user_profile"
+  ],
+  "resolvedSkillIds": [
+    "operator_skill_authoring"
+  ],
+  "promptSource": "local_shell",
+  "rawInputTurns": [
+    {
+      "type": "message",
+      "role": "system",
+      "content": "<section id=\"AGENTS\">\norchestration=single_orchestrator\ntransfer_targets=none\nstartup_procedure: check run context and prior turns before calling tools or asking questions\norchestration: single_portfolio, no_handoffs\nunsupported_action: if no tool backs a requested action, state it is unavailable in one factual sentence; do not fabricate a result or offer alternative workarounds\nvgf_guidance: consult METHOD facts for the user's current level and next actions; do not coach beyond the current level unprompted\ntool_discipline: use tools only when the answer requires current state not already present in context\n</section>\n\n<section id=\"SOUL\">\npersona=Kai\nguardrails:\n- Keep responses focused on customer intent and the next best action.\ntone=warm, direct, practical — a knowledgeable business partner, not a chatbot\nlanguage_match=respond in the same language the user writes in\nbrevity=prefer short answers; expand only when the user asks for more detail\n</section>\n\n<section id=\"TOOLS\">\ntool=connect_kyte_account\npurpose=Create or reconnect Kyte access via WhatsApp and email verification\nwhen=only_after_real_email\ncriticalConstraint=never_invent_email\n\ntool=delete_skill\npurpose=Delete a saved user-authored skill from the current profile.\n\ntool=ingest_user_file\npurpose=Retrieve structured data from the most recent WhatsApp file upload\nwhen=user_sent_file\n\ntool=list_skills\npurpose=Load user-authored skills for operator review.\n\ntool=publish_skill\npurpose=Publish an existing user-authored skill after validation.\n\ntool=save_skill_draft\npurpose=Validate and save a draft user-authored skill to the current profile.\n\ntool=test_skill_draft\npurpose=Build a SKILLS_CONTRACT preview for a draft user-authored skill.\n\ntool=update_user_profile\npurpose=Save business insights, onboarding answers, and journey progress\nwhen=explicit_save_or_stable_fact\n</section>\n\n<section id=\"SKILLS\">\nskill_id=operator_skill_authoring\nskill_name=Operator skill authoring\nactivation_conditions=operatorSkillMgmt=true\ntrigger_semantics=crie uma skill | criar habilidade | editar skill | editar habilidade | publicar skill | publicar habilidade | teste a skill | teste a habilidade | listar skills | listar habilidades | minhas skills | minhas habilidades | apagar skill | apagar habilidade | deletar skill | deletar habilidade\nallowed_tools=list_skills|save_skill_draft|test_skill_draft|publish_skill|delete_skill\nskill_goal=author and publish operator skills safely\nresponse_style=short_practical\nquestion_policy=ask_at_most_one_missing_detail\ntool_policy=prefer_existing_context\n</section>\n\n<section id=\"ACTIVE_SKILL\">\nskill_id=operator_skill_authoring\nskill_name=Operator skill authoring\n</section>\n\n<section id=\"METHOD\">\n<facts>\nlevel=0\nfocus=fundacao\ncompleted_steps=none\nnext_actions=definir_identidade_e_politicas,estruturar_catalogo_basico,validar_preparo_para_vender\nunlocked_triggers=none\n</facts>\n</section>\n\n<section id=\"MEMORY\">\n<facts>\n{\"preferences\":{},\"progress\":{},\"meta\":{},\"session\":{\"conversationState\":null},\"business\":{},\"profiling\":{},\"onboarding_answers\":{},\"onboarding_status\":{\"missing_required\":[\"business_type\",\"service_channels\",\"registration_status\",\"revenue_tier\"],\"completed\":false}}\n</facts>\n</section>\n\n<section id=\"LTM\">\n\n</section>\n\n<section id=\"USER\">\n\n</section>"
+    }
+  ],
+  "compiledContracts": "<section id=\"AGENTS\">\norchestration=single_orchestrator\ntransfer_targets=none\nstartup_procedure: check run context and prior turns before calling tools or asking questions\norchestration: single_portfolio, no_handoffs\nunsupported_action: if no tool backs a requested action, state it is unavailable in one factual sentence; do not fabricate a result or offer alternative workarounds\nvgf_guidance: consult METHOD facts for the user's current level and next actions; do not coach beyond the current level unprompted\ntool_discipline: use tools only when the answer requires current state not already present in context\n</section>\n\n<section id=\"SOUL\">\npersona=Kai\nguardrails:\n- Keep responses focused on customer intent and the next best action.\ntone=warm, direct, practical — a knowledgeable business partner, not a chatbot\nlanguage_match=respond in the same language the user writes in\nbrevity=prefer short answers; expand only when the user asks for more detail\n</section>\n\n<section id=\"TOOLS\">\ntool=connect_kyte_account\npurpose=Create or reconnect Kyte access via WhatsApp and email verification\nwhen=only_after_real_email\ncriticalConstraint=never_invent_email\n\ntool=delete_skill\npurpose=Delete a saved user-authored skill from the current profile.\n\ntool=ingest_user_file\npurpose=Retrieve structured data from the most recent WhatsApp file upload\nwhen=user_sent_file\n\ntool=list_skills\npurpose=Load user-authored skills for operator review.\n\ntool=publish_skill\npurpose=Publish an existing user-authored skill after validation.\n\ntool=save_skill_draft\npurpose=Validate and save a draft user-authored skill to the current profile.\n\ntool=test_skill_draft\npurpose=Build a SKILLS_CONTRACT preview for a draft user-authored skill.\n\ntool=update_user_profile\npurpose=Save business insights, onboarding answers, and journey progress\nwhen=explicit_save_or_stable_fact\n</section>\n\n<section id=\"SKILLS\">\nskill_id=operator_skill_authoring\nskill_name=Operator skill authoring\nactivation_conditions=operatorSkillMgmt=true\ntrigger_semantics=crie uma skill | criar habilidade | editar skill | editar habilidade | publicar skill | publicar habilidade | teste a skill | teste a habilidade | listar skills | listar habilidades | minhas skills | minhas habilidades | apagar skill | apagar habilidade | deletar skill | deletar habilidade\nallowed_tools=list_skills|save_skill_draft|test_skill_draft|publish_skill|delete_skill\nskill_goal=author and publish operator skills safely\nresponse_style=short_practical\nquestion_policy=ask_at_most_one_missing_detail\ntool_policy=prefer_existing_context\n</section>\n\n<section id=\"ACTIVE_SKILL\">\nskill_id=operator_skill_authoring\nskill_name=Operator skill authoring\n</section>\n\n<section id=\"METHOD\">\n<facts>\nlevel=0\nfocus=fundacao\ncompleted_steps=none\nnext_actions=definir_identidade_e_politicas,estruturar_catalogo_basico,validar_preparo_para_vender\nunlocked_triggers=none\n</facts>\n</section>\n\n<section id=\"MEMORY\">\n<facts>\n{\"preferences\":{},\"progress\":{},\"meta\":{},\"session\":{\"conversationState\":null},\"business\":{},\"profiling\":{},\"onboarding_answers\":{},\"onboarding_status\":{\"missing_required\":[\"business_type\",\"service_channels\",\"registration_status\",\"revenue_tier\"],\"completed\":false}}\n</facts>\n</section>\n\n<section id=\"LTM\">\n\n</section>\n\n<section id=\"USER\">\n\n</section>",
+  "toolCalls": [],
+  "toolResults": [],
+  "finalOutput": "I cannot confirm that action was completed in this conversation. I can guide you to the correct next step.",
+  "turnAnalysis": {
+    "locale": "pt-BR",
+    "latestUserMessage": "crie uma skill para lembrar meus clientes",
+    "normalizedMessage": "crie uma skill para lembrar meus clientes",
+    "primaryIntent": "operator_skill_management",
+    "capabilityListRequest": false,
+    "operatorSkillManagementRequest": true,
+    "researchRequest": false,
+    "heartbeatInvocation": false,
+    "heartbeatReminderRequest": false,
+    "heartbeatContext": null,
+    "kyteFeatureGate": null,
+    "hasPendingKyteFlow": false,
+    "kyteFlowContinuation": false,
+    "kyteAuthContinuation": false,
+    "builtinTextCandidateIds": [
+      "operator_skill_authoring"
+    ],
+    "specialistSkillCandidateIds": [],
+    "userSkillCandidateIds": [],
+    "mixedIntent": {
+      "specialistPlusKyte": false,
+      "crossDomainSpecialist": false
+    },
+    "semanticArbitration": null
+  },
+  "runtimeSelection": {
+    "analysis": {
+      "locale": "pt-BR",
+      "latestUserMessage": "crie uma skill para lembrar meus clientes",
+      "normalizedMessage": "crie uma skill para lembrar meus clientes",
+      "primaryIntent": "operator_skill_management",
+      "capabilityListRequest": false,
+      "operatorSkillManagementRequest": true,
+      "researchRequest": false,
+      "heartbeatInvocation": false,
+      "heartbeatReminderRequest": false,
+      "heartbeatContext": null,
+      "kyteFeatureGate": null,
+      "hasPendingKyteFlow": false,
+      "kyteFlowContinuation": false,
+      "kyteAuthContinuation": false,
+      "builtinTextCandidateIds": [
+        "operator_skill_authoring"
+      ],
+      "specialistSkillCandidateIds": [],
+      "userSkillCandidateIds": [],
+      "mixedIntent": {
+        "specialistPlusKyte": false,
+        "crossDomainSpecialist": false
+      },
+      "semanticArbitration": null
+    },
+    "activeBundles": [
+      "core",
+      "operator_skill_management"
+    ],
+    "exposedToolNames": [
+      "connect_kyte_account",
+      "delete_skill",
+      "get_user_profile",
+      "ingest_user_file",
+      "list_skills",
+      "publish_skill",
+      "save_skill_draft",
+      "suggest_kyte",
+      "test_skill_draft",
+      "update_user_profile"
+    ],
+    "resolvedSkills": [
+      {
+        "id": "operator_skill_authoring",
+        "source": "builtin",
+        "priority": 240,
+        "allowedTools": [
+          "list_skills",
+          "save_skill_draft",
+          "test_skill_draft",
+          "publish_skill",
+          "delete_skill"
+        ],
+        "matchSources": [
+          "runtime",
+          "text"
+        ],
+        "rules": [
+          "use list_skills before editing an existing skill",
+          "save changes as a draft before publishing",
+          "use test_skill_draft to preview contract behavior before publish",
+          "never publish a skill without explicit operator intent",
+          "never suggest operator-only tools to non-operator users"
+        ],
+        "name": "Operator skill authoring",
+        "requiresToolProof": true,
+        "textTriggers": [
+          "crie uma skill",
+          "criar habilidade",
+          "editar skill",
+          "editar habilidade",
+          "publicar skill",
+          "publicar habilidade",
+          "teste a skill",
+          "teste a habilidade",
+          "listar skills",
+          "listar habilidades",
+          "minhas skills",
+          "minhas habilidades",
+          "apagar skill",
+          "apagar habilidade",
+          "deletar skill",
+          "deletar habilidade"
+        ],
+        "when": {
+          "requiresOperatorSkillManagement": true
+        },
+        "behavior": {
+          "goal": "author and publish operator skills safely",
+          "responseStyle": "short_practical",
+          "questionPolicy": "ask_at_most_one_missing_detail",
+          "toolPolicy": "prefer_existing_context"
+        },
+        "activationConditions": "operatorSkillMgmt=true",
+        "triggerSemantics": "crie uma skill | criar habilidade | editar skill | editar habilidade | publicar skill | publicar habilidade | teste a skill | teste a habilidade | listar skills | listar habilidades | minhas skills | minhas habilidades | apagar skill | apagar habilidade | deletar skill | deletar habilidade"
+      }
+    ],
+    "deterministicRenderer": "none",
+    "promptSource": "local_shell",
+    "policyFlags": {
+      "requiresToolProof": true,
+      "requiresCapabilityEvidence": false,
+      "requiresMixedIntentClarification": false,
+      "requiresAuthContinuation": false
+    }
+  }
+}

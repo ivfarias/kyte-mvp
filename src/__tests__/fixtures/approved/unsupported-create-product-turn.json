@@ -1,0 +1,95 @@
+{
+  "requestId": "acceptance-unsupported-create-product",
+  "locale": "pt-BR",
+  "latestUserMessage": "Cria um produto para mim nessa conta kyte",
+  "deterministicRenderer": "none",
+  "activeBundles": [
+    "core",
+    "kyte_data"
+  ],
+  "exposedToolNames": [
+    "connect_kyte_account",
+    "get_user_profile",
+    "ingest_user_file",
+    "query_kyte_store",
+    "suggest_kyte",
+    "update_user_profile"
+  ],
+  "resolvedSkillIds": [],
+  "promptSource": "local_shell",
+  "rawInputTurns": [],
+  "toolCalls": [],
+  "toolResults": [],
+  "finalOutput": "Criar produtos no Kyte não está disponível por aqui — isso é feito diretamente no app ou no painel da Kyte.",
+  "turnAnalysis": {
+    "locale": "pt-BR",
+    "latestUserMessage": "Cria um produto para mim nessa conta kyte",
+    "normalizedMessage": "Cria um produto para mim nessa conta kyte",
+    "primaryIntent": "kyte",
+    "capabilityListRequest": false,
+    "operatorSkillManagementRequest": false,
+    "researchRequest": false,
+    "heartbeatInvocation": false,
+    "heartbeatReminderRequest": false,
+    "heartbeatContext": null,
+    "kyteFeatureGate": null,
+    "hasPendingKyteFlow": false,
+    "kyteFlowContinuation": false,
+    "kyteAuthContinuation": false,
+    "builtinTextCandidateIds": [],
+    "specialistSkillCandidateIds": [],
+    "userSkillCandidateIds": [],
+    "mixedIntent": {
+      "specialistPlusKyte": false,
+      "crossDomainSpecialist": false
+    },
+    "semanticArbitration": null
+  },
+  "runtimeSelection": {
+    "analysis": {
+      "locale": "pt-BR",
+      "latestUserMessage": "Cria um produto para mim nessa conta kyte",
+      "normalizedMessage": "Cria um produto para mim nessa conta kyte",
+      "primaryIntent": "kyte",
+      "capabilityListRequest": false,
+      "operatorSkillManagementRequest": false,
+      "researchRequest": false,
+      "heartbeatInvocation": false,
+      "heartbeatReminderRequest": false,
+      "heartbeatContext": null,
+      "kyteFeatureGate": null,
+      "hasPendingKyteFlow": false,
+      "kyteFlowContinuation": false,
+      "kyteAuthContinuation": false,
+      "builtinTextCandidateIds": [],
+      "specialistSkillCandidateIds": [],
+      "userSkillCandidateIds": [],
+      "mixedIntent": {
+        "specialistPlusKyte": false,
+        "crossDomainSpecialist": false
+      },
+      "semanticArbitration": null
+    },
+    "activeBundles": [
+      "core",
+      "kyte_data"
+    ],
+    "exposedToolNames": [
+      "connect_kyte_account",
+      "get_user_profile",
+      "ingest_user_file",
+      "query_kyte_store",
+      "suggest_kyte",
+      "update_user_profile"
+    ],
+    "resolvedSkills": [],
+    "deterministicRenderer": "none",
+    "promptSource": "local_shell",
+    "policyFlags": {
+      "requiresToolProof": false,
+      "requiresCapabilityEvidence": false,
+      "requiresMixedIntentClarification": false,
+      "requiresAuthContinuation": false
+    }
+  }
+}

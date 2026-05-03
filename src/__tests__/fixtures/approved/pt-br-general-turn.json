@@ -1,0 +1,154 @@
+{
+  "requestId": "acceptance-pt-br-general",
+  "locale": "pt-BR",
+  "latestUserMessage": "como posso melhorar meu atendimento ao cliente?",
+  "deterministicRenderer": "none",
+  "activeBundles": [
+    "core"
+  ],
+  "exposedToolNames": [
+    "connect_kyte_account",
+    "get_user_profile",
+    "ingest_user_file",
+    "suggest_kyte",
+    "update_user_profile"
+  ],
+  "resolvedSkillIds": [
+    "expertise_retail_advisor"
+  ],
+  "promptSource": "local_shell",
+  "rawInputTurns": [
+    {
+      "type": "message",
+      "role": "system",
+      "content": "<section id=\"AGENTS\">\norchestration=single_orchestrator\ntransfer_targets=none\nstartup_procedure: check run context and prior turns before calling tools or asking questions\norchestration: single_portfolio, no_handoffs\nunsupported_action: if no tool backs a requested action, state it is unavailable in one factual sentence; do not fabricate a result or offer alternative workarounds\nvgf_guidance: consult METHOD facts for the user's current level and next actions; do not coach beyond the current level unprompted\ntool_discipline: use tools only when the answer requires current state not already present in context\n</section>\n\n<section id=\"SOUL\">\npersona=Kai\nguardrails:\n- Keep responses focused on customer intent and the next best action.\ntone=warm, direct, practical — a knowledgeable business partner, not a chatbot\nlanguage_match=respond in the same language the user writes in\nbrevity=prefer short answers; expand only when the user asks for more detail\n</section>\n\n<section id=\"TOOLS\">\ntool=connect_kyte_account\npurpose=Create or reconnect Kyte access via WhatsApp and email verification\nwhen=only_after_real_email\ncriticalConstraint=never_invent_email\n\ntool=ingest_user_file\npurpose=Retrieve structured data from the most recent WhatsApp file upload\nwhen=user_sent_file\n\ntool=update_user_profile\npurpose=Save business insights, onboarding answers, and journey progress\nwhen=explicit_save_or_stable_fact\n</section>\n\n<section id=\"SKILLS\">\nskill_id=expertise_retail_advisor\nskill_name=Retail advisor\nactivation_conditions=\ntrigger_semantics=fidelizar clientes | fidelização | fidelizacao | recompra | programa de fidelidade | cliente voltar | customer retention | customer loyalty | repeat customers | loyalty program\nallowed_tools=get_user_profile|update_user_profile|suggest_kyte\nskill_goal=increase repeat business with simple customer habits\nresponse_style=supportive\nquestion_policy=ask_at_most_one_missing_detail\ntool_policy=prefer_existing_context\n</section>\n\n<section id=\"ACTIVE_SKILL\">\nskill_id=expertise_retail_advisor\nskill_name=Retail advisor\n</section>\n\n<section id=\"METHOD\">\n<facts>\nlevel=0\nfocus=fundacao\ncompleted_steps=none\nnext_actions=definir_identidade_e_politicas,estruturar_catalogo_basico,validar_preparo_para_vender\nunlocked_triggers=none\n</facts>\n</section>\n\n<section id=\"MEMORY\">\n<facts>\n{\"preferences\":{},\"progress\":{},\"meta\":{},\"session\":{\"conversationState\":null},\"business\":{},\"profiling\":{},\"onboarding_answers\":{},\"onboarding_status\":{\"missing_required\":[\"business_type\",\"service_channels\",\"registration_status\",\"revenue_tier\"],\"completed\":false}}\n</facts>\n</section>\n\n<section id=\"LTM\">\n\n</section>\n\n<section id=\"USER\">\n\n</section>"
+    }
+  ],
+  "compiledContracts": "<section id=\"AGENTS\">\norchestration=single_orchestrator\ntransfer_targets=none\nstartup_procedure: check run context and prior turns before calling tools or asking questions\norchestration: single_portfolio, no_handoffs\nunsupported_action: if no tool backs a requested action, state it is unavailable in one factual sentence; do not fabricate a result or offer alternative workarounds\nvgf_guidance: consult METHOD facts for the user's current level and next actions; do not coach beyond the current level unprompted\ntool_discipline: use tools only when the answer requires current state not already present in context\n</section>\n\n<section id=\"SOUL\">\npersona=Kai\nguardrails:\n- Keep responses focused on customer intent and the next best action.\ntone=warm, direct, practical — a knowledgeable business partner, not a chatbot\nlanguage_match=respond in the same language the user writes in\nbrevity=prefer short answers; expand only when the user asks for more detail\n</section>\n\n<section id=\"TOOLS\">\ntool=connect_kyte_account\npurpose=Create or reconnect Kyte access via WhatsApp and email verification\nwhen=only_after_real_email\ncriticalConstraint=never_invent_email\n\ntool=ingest_user_file\npurpose=Retrieve structured data from the most recent WhatsApp file upload\nwhen=user_sent_file\n\ntool=update_user_profile\npurpose=Save business insights, onboarding answers, and journey progress\nwhen=explicit_save_or_stable_fact\n</section>\n\n<section id=\"SKILLS\">\nskill_id=expertise_retail_advisor\nskill_name=Retail advisor\nactivation_conditions=\ntrigger_semantics=fidelizar clientes | fidelização | fidelizacao | recompra | programa de fidelidade | cliente voltar | customer retention | customer loyalty | repeat customers | loyalty program\nallowed_tools=get_user_profile|update_user_profile|suggest_kyte\nskill_goal=increase repeat business with simple customer habits\nresponse_style=supportive\nquestion_policy=ask_at_most_one_missing_detail\ntool_policy=prefer_existing_context\n</section>\n\n<section id=\"ACTIVE_SKILL\">\nskill_id=expertise_retail_advisor\nskill_name=Retail advisor\n</section>\n\n<section id=\"METHOD\">\n<facts>\nlevel=0\nfocus=fundacao\ncompleted_steps=none\nnext_actions=definir_identidade_e_politicas,estruturar_catalogo_basico,validar_preparo_para_vender\nunlocked_triggers=none\n</facts>\n</section>\n\n<section id=\"MEMORY\">\n<facts>\n{\"preferences\":{},\"progress\":{},\"meta\":{},\"session\":{\"conversationState\":null},\"business\":{},\"profiling\":{},\"onboarding_answers\":{},\"onboarding_status\":{\"missing_required\":[\"business_type\",\"service_channels\",\"registration_status\",\"revenue_tier\"],\"completed\":false}}\n</facts>\n</section>\n\n<section id=\"LTM\">\n\n</section>\n\n<section id=\"USER\">\n\n</section>",
+  "toolCalls": [],
+  "toolResults": [],
+  "finalOutput": "mocked agent response",
+  "turnAnalysis": {
+    "locale": "pt-BR",
+    "latestUserMessage": "como posso melhorar meu atendimento ao cliente?",
+    "normalizedMessage": "como posso melhorar meu atendimento ao cliente?",
+    "primaryIntent": "specialist",
+    "capabilityListRequest": false,
+    "operatorSkillManagementRequest": false,
+    "researchRequest": false,
+    "heartbeatInvocation": false,
+    "heartbeatReminderRequest": false,
+    "heartbeatContext": null,
+    "kyteFeatureGate": null,
+    "hasPendingKyteFlow": false,
+    "kyteFlowContinuation": false,
+    "kyteAuthContinuation": false,
+    "builtinTextCandidateIds": [
+      "expertise_retail_advisor"
+    ],
+    "specialistSkillCandidateIds": [
+      "expertise_retail_advisor"
+    ],
+    "userSkillCandidateIds": [],
+    "mixedIntent": {
+      "specialistPlusKyte": false,
+      "crossDomainSpecialist": false
+    },
+    "semanticArbitration": {
+      "relationship": "single_topic",
+      "specialistSkillId": "expertise_retail_advisor"
+    }
+  },
+  "runtimeSelection": {
+    "analysis": {
+      "locale": "pt-BR",
+      "latestUserMessage": "como posso melhorar meu atendimento ao cliente?",
+      "normalizedMessage": "como posso melhorar meu atendimento ao cliente?",
+      "primaryIntent": "specialist",
+      "capabilityListRequest": false,
+      "operatorSkillManagementRequest": false,
+      "researchRequest": false,
+      "heartbeatInvocation": false,
+      "heartbeatReminderRequest": false,
+      "heartbeatContext": null,
+      "kyteFeatureGate": null,
+      "hasPendingKyteFlow": false,
+      "kyteFlowContinuation": false,
+      "kyteAuthContinuation": false,
+      "builtinTextCandidateIds": [
+        "expertise_retail_advisor"
+      ],
+      "specialistSkillCandidateIds": [
+        "expertise_retail_advisor"
+      ],
+      "userSkillCandidateIds": [],
+      "mixedIntent": {
+        "specialistPlusKyte": false,
+        "crossDomainSpecialist": false
+      },
+      "semanticArbitration": {
+        "relationship": "single_topic",
+        "specialistSkillId": "expertise_retail_advisor"
+      }
+    },
+    "activeBundles": [
+      "core"
+    ],
+    "exposedToolNames": [
+      "connect_kyte_account",
+      "get_user_profile",
+      "ingest_user_file",
+      "suggest_kyte",
+      "update_user_profile"
+    ],
+    "resolvedSkills": [
+      {
+        "id": "expertise_retail_advisor",
+        "source": "builtin",
+        "priority": 170,
+        "allowedTools": [
+          "get_user_profile",
+          "update_user_profile",
+          "suggest_kyte"
+        ],
+        "matchSources": [
+          "text"
+        ],
+        "rules": [
+          "focus on warm low-cost customer experience habits that increase repeat visits",
+          "keep recommendations human, local, and easy to run from a phone",
+          "end with one quick customer win"
+        ],
+        "name": "Retail advisor",
+        "mandateFile": "src/agents/skills/builtin/specialists/retail/mandate.md",
+        "textTriggers": [
+          "fidelizar clientes",
+          "fidelização",
+          "fidelizacao",
+          "recompra",
+          "programa de fidelidade",
+          "cliente voltar",
+          "customer retention",
+          "customer loyalty",
+          "repeat customers",
+          "loyalty program"
+        ],
+        "behavior": {
+          "goal": "increase repeat business with simple customer habits",
+          "responseStyle": "supportive",
+          "questionPolicy": "ask_at_most_one_missing_detail",
+          "toolPolicy": "prefer_existing_context"
+        },
+        "triggerSemantics": "fidelizar clientes | fidelização | fidelizacao | recompra | programa de fidelidade | cliente voltar | customer retention | customer loyalty | repeat customers | loyalty program"
+      }
+    ],
+    "deterministicRenderer": "none",
+    "promptSource": "local_shell",
+    "policyFlags": {
+      "requiresToolProof": true,
+      "requiresCapabilityEvidence": false,
+      "requiresMixedIntentClarification": false,
+      "requiresAuthContinuation": false
+    }
+  }
+}

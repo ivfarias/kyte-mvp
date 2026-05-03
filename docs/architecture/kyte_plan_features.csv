@@ -1,0 +1,37 @@
+Group,Feature,Free,Pro,Grow,Prime
+Gestão de produtos,Cadastro de produtos,TRUE,TRUE,TRUE,TRUE
+Gestão de produtos,Estatísticas de produtos,TRUE,TRUE,TRUE,TRUE
+Gestão de produtos,Várias fotos por produto (7),FALSE,TRUE,TRUE,TRUE
+Gestão de produtos,Controle de estoque,FALSE,TRUE,TRUE,TRUE
+Gestão de produtos,Exportar produtos,FALSE,TRUE,TRUE,TRUE
+Gestão de produtos,Importação de produtos automática,FALSE,FALSE,TRUE,TRUE
+Gestão de produtos,Atualização de produtos em massa,FALSE,FALSE,TRUE,TRUE
+Gestão de produtos,Variações de produtos,FALSE,TRUE,TRUE,TRUE
+Gestão de produtos,Sugestão de descrição de produto com AI,FALSE,FALSE,TRUE,TRUE
+Catálogo online,Catálogo de produtos online,TRUE,TRUE,TRUE,TRUE
+Pedidos no catálogo online,Pedidos online no catálogo,FALSE,TRUE,TRUE,TRUE
+Pedidos no catálogo online,Pagamento online,FALSE,TRUE,TRUE,TRUE
+Pedidos no catálogo online,Opções de entrega,FALSE,TRUE,TRUE,TRUE
+Pedidos no catálogo online,Enviar pedido para WhatsApp,FALSE,TRUE,TRUE,TRUE
+Venda (PDV),Sistema de PDV para celular,TRUE,TRUE,TRUE,TRUE
+Venda (PDV),Sistema de PDV para computador,FALSE,FALSE,TRUE,TRUE
+Venda (PDV),Imprimir recibo,FALSE,TRUE,TRUE,TRUE
+Venda (PDV),Personalizar recibo (cliente/header/footer),FALSE,TRUE,TRUE,TRUE
+Fiado,Fiado para clientes,FALSE,TRUE,TRUE,TRUE
+Fiado,Lembrete / cobrança automática  ,FALSE,FALSE,TRUE,TRUE
+Fiado,Agenda de recebíveis,FALSE,FALSE,TRUE,TRUE
+Gestão de pedidos,Salvar/Ver/Editar pedidos em aberto,FALSE,TRUE,TRUE,TRUE
+Finanças/ performance,Estatísticas de vendas,TRUE,TRUE,TRUE,TRUE
+Finanças/ performance,Exportar vendas,FALSE,TRUE,TRUE,TRUE
+Integrações,Integração com Instagram/Facebook,FALSE,TRUE,TRUE,TRUE
+Integrações,Integração com Google Shopping,FALSE,TRUE,TRUE,TRUE
+Integrações,Integração com FBE Food,FALSE,TRUE,TRUE,TRUE
+Integrações,Integração com Facebook Pixel,FALSE,TRUE,TRUE,TRUE
+Gestão de clientes / fidelização,Conta cliente - extrato e gestão,FALSE,TRUE,TRUE,TRUE
+Gestão de clientes / fidelização,Estatísticas de clientes,TRUE,TRUE,TRUE,TRUE
+Multiusuários,Usuários,,3,10,ilim.
+Gestão financeira,Contas a pagar,TRUE,TRUE,TRUE,TRUE
+Gestão financeira,Gestão de gastos,TRUE,TRUE,TRUE,TRUE
+Gestão financeira,Gestão de fornecedores,FALSE,FALSE,TRUE,TRUE
+Gestão financeira,Recorrência de gastos,FALSE,FALSE,TRUE,TRUE
+Gestão financeira,Gestão de fluxo de caixa,FALSE,TRUE,TRUE,TRUE
