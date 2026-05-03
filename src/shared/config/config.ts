@@ -238,6 +238,12 @@ export const config = {
     fileIngestionWorker: parsed.FILE_INGESTION_WORKER_URL?.trim() || '',
   },
 
+  supabase: {
+    url: parsed.SUPABASE_URL ?? '',
+    serviceRoleKey: parsed.SUPABASE_SERVICE_ROLE_KEY ?? '',
+    anonKey: parsed.SUPABASE_ANON_KEY ?? '',
+  },
+
   cron: {
     secret: asString(parsed.CRON_SECRET) || '',
   },
