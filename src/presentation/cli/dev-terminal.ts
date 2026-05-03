@@ -3,7 +3,7 @@ import readline from "readline";
 import { resolve } from "path";
 import { fileURLToPath } from "url";
 import chalk from "chalk";
-import { MongoClient } from "mongodb";
+import type { MongoClient } from "mongodb";
 import { UserProfileService } from "../../infrastructure/persistence/services/UserProfileService.js";
 import { WhatsAppService } from "../../infrastructure/persistence/services/WhatsAppService.js";
 import { CacheService } from "../../infrastructure/persistence/services/CacheService.js";
@@ -513,78 +513,8 @@ export class DevTerminal {
   }
 
   private async cleanupTestUsers(): Promise<void> {
-    const userIds = Array.from(this.testUserIds);
-    if (userIds.length === 0) return;
-
-    let client: MongoClient | null = null;
-    try {
-      const mongoUri = process.env.MONGODB_CONNECTION_STRING;
-      if (!mongoUri) {
-        throw new Error('MONGODB_CONNECTION_STRING env var is not set; cannot clean up test users.');
-      }
-      client = new MongoClient(mongoUri, {
-        serverSelectionTimeoutMS: 5000,
-      });
-      await client.connect();
-
-      const db = client.db(CLEANUP_DB_NAME);
-      const profileCollection = db.collection(CLEANUP_PROFILE_COLLECTION);
-      const messageCollection = db.collection(CLEANUP_THREAD_COLLECTION);
-
-      const idSelector = { $in: userIds };
-      const profileQuery = {
-        $or: [
-          { wid: idSelector },
-          { uid: idSelector },
-          { aid: idSelector },
-          { userId: idSelector },
-          { identities: idSelector },
-        ],
-      };
-
-      const messageQuery = {
-        $or: [
-          { userId: idSelector },
-          { wid: idSelector },
-          { aid: idSelector },
-          { uid: idSelector },
-          { "metadata.userId": idSelector },
-          { participants: idSelector },
-          { phoneNumber: idSelector },
-        ],
-      };
-
-      const [profileResult, messageResult] = await Promise.all([
-        profileCollection.deleteMany(profileQuery),
-        messageCollection.deleteMany(messageQuery),
-      ]);
-
-      const profileCount = profileResult.deletedCount;
-      const messageCount = messageResult.deletedCount;
-      if (profileCount > 0 || messageCount > 0) {
-        console.log(
-          DevTerminal.info(
-            `🧹 Removed ${profileCount} test profiles and ${messageCount} conversation messages.`
-          )
-        );
-      }
-    } catch (error) {
-      console.warn(
-        DevTerminal.warn(
-          `⚠️ Mongo cleanup failed: ${
-            error instanceof Error ? error.message : String(error)
-          }`
-        )
-      );
-    } finally {
-      if (client) {
-        try {
-          await client.close();
-        } catch {
-          /* ignore close errors */
-        }
-      }
-    }
+    // MongoDB removed — cleanup deferred to Task 15 (Phase 5)
+    return;
   }
 
   public async shutdown(reason: string): Promise<void> {

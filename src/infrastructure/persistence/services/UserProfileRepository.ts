@@ -59,26 +59,26 @@ export class UserProfileRepository {
   // --- Legacy methods below are used by UserProfileService and other callers.
   // These remain functional but will be migrated in Task 12. ---
 
-  async getUserProfile(userId: string, cache?: unknown): Promise<UserProfile | null> {
+  async getUserProfile(_userId: string, _cache?: unknown): Promise<UserProfile | null> {
     // Legacy signature kept for backward compatibility with UserProfileService.
     // Use getUserProfile(tenantId, wid) for new code.
     return null;
   }
 
   async updateUserProfile(
-    userId: string,
-    updates: Partial<UserProfile>,
-    options?: unknown
+    _userId: string,
+    _updates: Partial<UserProfile>,
+    _options?: unknown
   ): Promise<UserProfile> {
     return null as unknown as UserProfile;
   }
 
-  async deactivateUserProfile(userId: string, _cache?: unknown): Promise<void> {
+  async deactivateUserProfile(_userId: string, _cache?: unknown): Promise<void> {
     // noop
   }
 
   async seedUserProfile(
-    userId: string,
+    _userId: string,
     _opts?: unknown,
     _cache?: unknown
   ): Promise<void> {
